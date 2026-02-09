@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Manage Skills{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col">
+            <h2 class="fw-bold text-primary-custom">Manage Skills</h2>
+            <p class="text-muted">Add skills you want to teach others.</p>
+        </div>
+        <div class="col-auto">
+            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">Back to Dashboard</a>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Add Skill Form -->
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-lavender border-0 py-3">
+                    <h5 class="mb-0 fw-bold text-primary-custom">Add New Skill</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="skillName" class="form-label">Skill Name</label>
+                            <input type="text" class="form-control" id="skillName" placeholder="e.g. Python">
+                        </div>
+                        <div class="mb-3">
+                            <label for="skillLevel" class="form-label">Fluency Level</label>
+                            <select class="form-select" id="skillLevel">
+                                <option selected>Select level</option>
+                                <option value="Beginner">Beginner</option>
+                                <option value="Intermediate">Intermediate</option>
+                                <option value="Advanced">Advanced</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="skillDesc" class="form-label">Description</label>
+                            <textarea class="form-control" id="skillDesc" rows="3"
+                                placeholder="What can you teach?"></textarea>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Add Skill</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Listed Skills -->
+        <div class="col-md-8">
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-0 py-3">
+                    <h5 class="mb-0 fw-bold">Your Listed Skills</h5>
+                </div>
+                <div class="card-body p-0">
+                    <table class="table table-hover mb-0 align-middle">
+                        <thead class="bg-light">
+                            <tr>
+                                <th class="ps-4">Skill</th>
+                                <th>Level</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="ps-4 fw-bold">Python Programming</td>
+                                <td><span class="badge bg-success">Advanced</span></td>
+                                <td class="text-muted small">Can teach basic syntax to OOPs concepts.</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary me-1"><i
+                                            class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4 fw-bold">Django Framework</td>
+                                <td><span class="badge bg-warning text-dark">Intermediate</span></td>
+                                <td class="text-muted small">Building web apps with Django.</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary me-1"><i
+                                            class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
